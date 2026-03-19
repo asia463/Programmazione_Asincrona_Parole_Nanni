@@ -40,7 +40,44 @@ namespace Prog_Asin_parole
                 await Task.Delay(50);
             }
         }
+        private async void Button_Click(object sender, RoutedEventArgs e)
+        {
+            // Proviamo a leggere il numero scritto nella casella
+            int lunghezzaScelta;
+            bool numeroValido = int.TryParse(NumeroLun.Text, out lunghezzaScelta);
 
- 
+            if (numeroValido == true && lunghezzaScelta > 0)
+            {
+                // Disabilitiamo il bottone così l'utente non lo preme 100 volte
+                BtnSorteggia.IsEnabled = false;
+
+                string parolaCheStiamoCreando = "";
+                LettereEstratte.Text = "Parola estratta: ";
+
+                // Facciamo il giro tante volte quanto il numero scelto
+                for (int i = 0; i < lunghezzaScelta; i++)
+                {
+                    // Aspettiamo mezzo secondo per dare l'effetto del sorteggio
+                    await Task.Delay(500);
+
+                    // Prendiamo la lettera che "gira" in questo preciso istante
+                    parolaCheStiamoCreando = parolaCheStiamoCreando + letteraCorrente;
+
+                    // Aggiorniamo la scritta a video con la parola parziale
+                    LettereEstratte.Text = "Parola estratta: " + parolaCheStiamoCreando;
+                }
+
+                // Quando la parola è finita, la mettiamo nella lista in basso
+                Lista.Items.Insert(0, parolaCheStiamoCreando);
+
+                // Riattiviamo il bottone per un nuovo sorteggio
+                BtnSorteggia.IsEnabled = true;
+            }
+            else
+            {
+                // Se l'utente non ha scritto un numero
+                MessageBox.Show("Devi scrivere un numero nella casella della lunghezza!");
+            }
+        }
     }
 }
