@@ -6,9 +6,9 @@
         xmlns:local="clr-namespace:Prog_Asin_parole"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
-    <Grid Background="#FFEAC4E8">
+   <Grid Background="#FFEAC4E8">
         <ListBox x:Name="Lista" HorizontalAlignment="Center" Height="237" Margin="0,174,0,0" 
-                 VerticalAlignment="Top" Width="740" Background="#FFFFD9F0"/>
+                 VerticalAlignment="Top" Width="740" Background="#FFFFD9F0" FontSize="22"/>
 
         <Button x:Name="BtnSorteggia" Content="Sorteggia parola!" HorizontalAlignment="Left" Height="60" 
                 Margin="30,88,0,0" VerticalAlignment="Top" Width="313" 
@@ -25,9 +25,9 @@
         <Label Content="Lunghezza della parola desiderata:" Name="LunghezzaParola" 
                HorizontalAlignment="Left" Height="28" Margin="30,36,0,0" VerticalAlignment="Top" 
                Width="254" FontFamily="Perpetua Titling MT"/>
-
+        
         <TextBox Name="NumeroLun" HorizontalAlignment="Left" Height="28" Margin="284,34,0,0" 
-                 TextWrapping="Wrap" VerticalAlignment="Top" Width="59" VerticalContentAlignment="Center" Text="5" TextAlignment="Center"/>
+                 TextWrapping="Wrap" VerticalAlignment="Top" Width="59" VerticalContentAlignment="Center" Text="" TextAlignment="Center"/>
 
         <TextBlock Name="LettereEstratte" HorizontalAlignment="Left" Height="60" Margin="394,88,0,0" 
                    TextWrapping="Wrap" VerticalAlignment="Top" Width="376" TextAlignment="Center" 

@@ -1,24 +1,46 @@
-﻿using System.Text;
+﻿using System;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+using System.Threading.Tasks;
 
 namespace Prog_Asin_parole
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
+        // Variabili per far funzionare il programma
+        Random generatore = new Random();
+        bool continuaAGirare = true;
+        char letteraCorrente = 'A';
+
         public MainWindow()
         {
             InitializeComponent();
+
+            // Avviamo subito il metodo che fa cambiare la lettera nel quadratino
+            FaiGirareLeLettere();
         }
+
+        // Questo metodo gira all'infinito finché il programma è aperto
+        private async void FaiGirareLeLettere()
+        {
+            string alfabeto = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+            while (continuaAGirare)
+            {
+                // Scegliamo una posizione a caso tra 0 e 25
+                int posizione = generatore.Next(0, 26);
+
+                // Salviamo la lettera corrispondente
+                letteraCorrente = alfabeto[posizione];
+
+                // Scriviamo la lettera nel TextBlock "LettereRotanti"
+                LettereRotanti.Text = letteraCorrente.ToString();
+
+                // Aspettiamo un pochino (50 millisecondi) prima di cambiare ancora
+                // await serve a non far bloccare la finestra mentre aspettiamo
+                await Task.Delay(50);
+            }
+        }
+
+ 
     }
 }
