@@ -79,5 +79,18 @@ namespace Prog_Asin_parole
                 MessageBox.Show("Devi scrivere un numero nella casella della lunghezza!");
             }
         }
+
+        // Metodo per svuotare la lista e resettare il testo
+        private void BtnCancella_Click(object sender, RoutedEventArgs e)
+        {
+            // Cancella tutti gli elementi dalla ListBox
+            Lista.Items.Clear();
+
+            // Ripristina la scritta della parola estratta
+            LettereEstratte.Text = "Parola estratta: ";
+
+            // Riporta il numero all'inizio (vuoto)
+            NumeroLun.Text = "";
+        }
     }
 }

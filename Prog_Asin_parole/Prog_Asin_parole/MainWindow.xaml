@@ -6,12 +6,12 @@
         xmlns:local="clr-namespace:Prog_Asin_parole"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
-   <Grid Background="#FFEAC4E8">
-        <ListBox x:Name="Lista" HorizontalAlignment="Center" Height="237" Margin="0,174,0,0" 
-                 VerticalAlignment="Top" Width="740" Background="#FFFFD9F0" FontSize="22"/>
+    <Grid Background="#FFE0B6EB">
+        <ListBox x:Name="Lista" HorizontalAlignment="Center" Height="226" Margin="0,174,0,0" 
+                 VerticalAlignment="Top" Width="740" Background="#FFE0B6EB" FontSize="22" BorderBrush="Black"/>
 
         <Button x:Name="BtnSorteggia" Content="Sorteggia parola!" HorizontalAlignment="Left" Height="60" 
-                Margin="30,88,0,0" VerticalAlignment="Top" Width="313" 
+                Margin="17,86,0,0" VerticalAlignment="Top" Width="339" 
                 FontFamily="Georgia" FontSize="20" FontWeight="Bold" Click="Button_Click">
             <Button.Background>
                 <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
@@ -23,11 +23,11 @@
         </Button>
 
         <Label Content="Lunghezza della parola desiderata:" Name="LunghezzaParola" 
-               HorizontalAlignment="Left" Height="28" Margin="30,36,0,0" VerticalAlignment="Top" 
-               Width="254" FontFamily="Perpetua Titling MT"/>
-        
-        <TextBox Name="NumeroLun" HorizontalAlignment="Left" Height="28" Margin="284,34,0,0" 
-                 TextWrapping="Wrap" VerticalAlignment="Top" Width="59" VerticalContentAlignment="Center" Text="" TextAlignment="Center"/>
+               HorizontalAlignment="Left" Height="31" Margin="17,22,0,0" VerticalAlignment="Top" 
+               Width="339" FontFamily="Perpetua Titling MT" FontSize="16"/>
+
+        <TextBox Name="NumeroLun" HorizontalAlignment="Left" Height="28" Margin="162,53,0,0" 
+                 TextWrapping="Wrap" VerticalAlignment="Top" Width="50" VerticalContentAlignment="Center" Text="" TextAlignment="Center" FontSize="14"/>
 
         <TextBlock Name="LettereEstratte" HorizontalAlignment="Left" Height="60" Margin="394,88,0,0" 
                    TextWrapping="Wrap" VerticalAlignment="Top" Width="376" TextAlignment="Center" 
@@ -36,7 +36,9 @@
         </TextBlock>
 
         <TextBlock Name="LettereRotanti" Text="A" HorizontalAlignment="Left" Height="55" 
-                   Margin="560,23,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="60" 
+                   Margin="552,22,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="60" 
                    FontFamily="Georgia" FontSize="40" TextAlignment="Center" RenderTransformOrigin="0.5,0.5"/>
+
+        <Button x:Name="BtnCancella" Content="Svuota Lista" HorizontalAlignment="Left" Height="30" Margin="470,128,0,0" VerticalAlignment="Top" Width="224" FontFamily="Georgia" FontSize="14" Click="BtnCancella_Click" Background="#FFDC9EFF"/>
     </Grid>
 </Window>
